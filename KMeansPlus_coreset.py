@@ -1,7 +1,3 @@
-import math
-import numpy as np
-import torch
-from tqdm import tqdm
 
 
 # Add this class below BaseSampler in PatchCore's sampler.py.
