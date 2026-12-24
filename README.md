@@ -1,6 +1,6 @@
 # subset-selection-algorithms
 
-This repository provides implementations of several advanced subset selection and coreset sampling algorithms, including Determinantal Point Processes (DPP), CLARANS, K-Medoids, Minimum Redundancy Constraint (MRC), Maximum Reduction as Maximum Contribution (MRMC), K-Center Greedy, ELFS, Facility Location, Leverage Score sampling, and KMeans++.
+This repository provides implementations of several advanced subset selection and coreset sampling algorithms, including Determinantal Point Processes (DPP), CLARANS, K-Medoids, Minimum Redundancy Constraint (MRC), Maximum Reduction as Maximum Contribution (MRMC), K-Center Greedy, Facility Location, Leverage Score sampling, and KMeans.
 These methods are designed to select diverse, representative, and informative subsets from large datasets. They are particularly useful in machine learning and AI applications where efficient memory usage, scalability, and data diversity are critical — such as anomaly detection, active learning, and large-scale feature memory construction.
 
 
@@ -27,23 +27,20 @@ The KMeansPlusSampler is a clustering-based sampling method designed to select a
 ### 7. MRMC_coreset.py
 Implementation of a Maximum Reduction as Maximum Contribution sampler. This is an unofficial implementation inspired by the paper: Efficient Core-set Selection for Deep Learning Through Squared Loss Minimization.
 
-### 8. Improved_Elfs_coreset.py
-Our Approximate ELFSCoresetSampler evaluates each feature according to three complementary criteria: representativeness, measured as the distance from the mean of all features; density, estimated approximately via distances to a subset of reference points to capture local concentration; and instability, which quantifies the sensitivity of features to small random perturbations. Each score is normalized and combined into a composite metric, from which the top candidate features are selected. To ensure diversity, a k-center greedy selection is applied on this candidate pool, resulting in a subsample that balances coverage, local density, and robustness to noise, while remaining efficient in both memory usage and computation.
-
-### 9. MRC_coreset.py
+### 8. MRC_coreset.py
 Implementation of a Minimum Redundancy Constraint sampler that enables efficient and scalable subset selection in large feature spaces.
 This is an unofficial implementation inspired by the paper: Unsupervised surface defect detection using dictionary-based sparse representation.
 
-### 10. Kcenter_coreset.py
+### 9. Kcenter_coreset.py
 Implementation of a K-Center Greedy Sampler for coreset selection. This implementation inspired by the core idea of diversity-based sampling, where samples are iteratively selected to maximize the minimum distance to already chosen points, ensuring wide coverage of the feature space.
 
-### 11. KMedoids.py
+### 10. KMedoids.py
 Implementation of a K-Medoids Sampler that leverages batch-wise distance computation to efficiently handle large datasets. It preserves the property that medoids are actual data points and safely manages tuple or numpy features, making it suitable for coreset selection in high-dimensional feature spaces.
 
-### 12. Random_coreset.py
+### 11. Random_coreset.py
 Random coreset selection chooses a subset of samples purely at random from the full dataset, without considering coverage or diversity. While it is simple and extremely fast, it does not guarantee that the selected subset is representative of the entire feature space, and its performance can vary depending on the dataset size and distribution.
 
-### 13. our_run_patchcore.py
+### 12. our_run_patchcore.py
 This code is based on the run_patchcore.py file from the PatchCore repository and demonstrates how different subset selection methods are called and configured, along with the initialization of their parameters. The design allows for flexibility by offering various subset selection techniques, each with configurable parameters tailored to specific use cases, providing users with adaptable options for their tasks.
 
 ---
