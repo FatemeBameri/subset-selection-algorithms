@@ -31,6 +31,8 @@ class LeverageScoreSampler(BaseSampler):
         N, D = X.shape
         k = max(1, int(N * self.percentage))
 
+        X_orginal = X
+
         X = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-12)
 
         try:
@@ -47,7 +49,7 @@ class LeverageScoreSampler(BaseSampler):
         leverage_scores /= np.sum(leverage_scores)
 
         selected_idx = np.random.choice(N, size=k, replace=False, p=leverage_scores)
-        subset = X[selected_idx]
+        subset = X_orginal[selected_idx]
 
         if not self.features_is_numpy:
             subset = torch.tensor(subset, device=self.features_device, dtype=torch.float32)
