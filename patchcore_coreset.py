@@ -19,8 +19,8 @@ class GreedyCoresetSampler(BaseSampler):
         mapper = torch.nn.Linear(
             features.shape[1], self.dimension_to_project_features_to, bias=False
         )
-        #_ = mapper.to(self.device)
-        #features = features.to(self.device)
+        _ = mapper.to(self.device)
+        features = features.to(self.device)
         return mapper(features)
 
     def run(
