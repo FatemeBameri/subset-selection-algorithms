@@ -43,6 +43,9 @@ Random coreset selection chooses a subset of samples purely at random from the f
 ### 12. our_run_patchcore.py
 This code is based on the run_patchcore.py file from the PatchCore repository and demonstrates how different subset selection methods are called and configured, along with the initialization of their parameters. The design allows for flexibility by offering various subset selection techniques, each with configurable parameters tailored to specific use cases, providing users with adaptable options for their tasks.
 
+### 13. measure_coreset_quality.py
+This code evaluates the intrinsic quality of coresets using the six metrics described in the paper: Covering Radius, Pairwise Similarity Dispersion, Facility Location Objective, Cluster Coverage, Run-to-Run Stability, and Robustness to Embedding Noise. It supports the evaluation of previously constructed memory banks using saved FAISS indices and original feature galleries, without repeating anomaly detection experiments.
+
 ---
 
 # supporting-scripts
